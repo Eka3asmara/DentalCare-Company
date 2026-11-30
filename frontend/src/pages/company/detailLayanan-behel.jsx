@@ -85,7 +85,7 @@ const BRACES_TYPES = [
 ];
 
 const TREATMENT_TYPES_MODAL_DATA = {
-  "behel-konvensional": {
+  "behel-konvensional": { 
     id: "behel-konvensional",
     title: "Behel Konvensional",
     image: imgBehelKonvensional,

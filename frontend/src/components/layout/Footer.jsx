@@ -131,7 +131,7 @@ export default function Footer({ onNavigate }) {
                 </h5>
                 <div className="space-y-1 pl-1">
                   <a
-                    href="tel:628121915700"
+                    href="https://wa.me/628121915700?text=Halo%20Admin%20In%20Dental%20Care%20Cabang%20Garuda%0A%0ASaya%20ingin%20membuat%20janji%20konsultasi%20atau%20perawatan%20gigi.%20mohon%20informasi%20jadwal%20dokter%20yang%20tersedia.%20Terima%20Kasih"
                     className="flex items-center gap-2.5 text-xs hover:text-[#49baff] transition-colors"
                   >
                     <PhoneIcon className="w-3.5 h-3.5 text-[#333333]" />
@@ -154,7 +154,7 @@ export default function Footer({ onNavigate }) {
                 </h5>
                 <div className="space-y-1 pl-1">
                   <a
-                    href="tel:628119239700"
+                    href="https://wa.me/628119239700?text=Halo%20Admin%20In%20Dental%20Care%20Cabang%20Muchtar%20Raya%0A%0ASaya%20ingin%20membuat%20janji%20konsultasi%20atau%20perawatan%20gigi.%20mohon%20informasi%20jadwal%20dokter%20yang%20tersedia.%20Terima%20Kasih"
                     className="flex items-center gap-2.5 text-xs hover:text-[#49baff] transition-colors"
                   >
                     <PhoneIcon className="w-3.5 h-3.5 text-[#333333]" />

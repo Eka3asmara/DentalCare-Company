@@ -15,15 +15,50 @@
   --shadow-custom: 0px 2px 7px 2px rgba(0, 0, 0, 0.25);
 }
 
-/* Custom Shape for Hero Image defined in design system */
+/* Custom Shape for Hero Image: smaller scale of the same asymmetric curve on mobile, full scale on desktop */
 .hero-img-shape {
-  border-radius: 165px 41px 225px 100px;
+  border-radius: 75px 22px 105px 48px;
+}
+
+@media (min-width: 640px) {
+  .hero-img-shape {
+    border-radius: 110px 30px 150px 70px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-img-shape {
+    border-radius: 165px 41px 225px 100px;
+  }
 }
 
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
   font-family: 'Poppins', sans-serif;
+}
+
+/* Fallback styling: Center alt text when image fails to load */
+img {
+  position: relative;
+  text-align: center;
+}
+
+img::after {
+  content: attr(alt);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  background-color: #f1f5f9;
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: inherit;
+  z-index: 10;
 }
 
 body {

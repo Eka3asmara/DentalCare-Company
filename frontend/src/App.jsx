@@ -1,33 +1,110 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Beranda from './pages/company/beranda';
-import Profil from './pages/company/profil';
-import Dokter from './pages/company/dokter';
-import DetailDokter from './pages/company/detailDokter';
-import Layanan from './pages/company/layanan';
-import DetailLayanan from './pages/company/detailLayanan';
+
+// Lazy load sub-halaman agar bundle awal website sangat ringan
+const Profil = lazy(() => import('./pages/company/profil'));
+const Dokter = lazy(() => import('./pages/company/dokter'));
+const DetailDokter = lazy(() => import('./pages/company/detailDokter'));
+const Layanan = lazy(() => import('./pages/company/layanan'));
+const DetailLayananBehel = lazy(() => import('./pages/company/detailLayanan-behel'));
+const DetailLayananUmum = lazy(() => import('./pages/company/detailLayanan-umum'));
+const DetailLayananRoot = lazy(() => import('./pages/company/detailLayanan-root'));
+const DetailLayananCabutGigi = lazy(() => import('./pages/company/detailLayanan-cabut-gigi'));
+const DetailLayananGigiPalsu = lazy(() => import('./pages/company/detailLayanan-gigi-palsu'));
+const DetailLayananImplan = lazy(() => import('./pages/company/detailLayanan-implan'));
+const DetailLayananEstetikGigi = lazy(() => import('./pages/company/detailLayanan-estetik-gigi'));
 
 export default function App() {
-  const [activePage, setActivePage] = useState('Beranda');
-  const [selectedDoctorId, setSelectedDoctorId] = useState('drg-indira');
-  const [selectedServiceId, setSelectedServiceId] = useState('behel-gigi');
+  const [activePage, setActivePage] = useState(() => {
+    try {
+      return sessionStorage.getItem('dentalcare_active_page') || 'Beranda';
+    } catch {
+      return 'Beranda';
+    }
+  });
+  const [selectedDoctorId, setSelectedDoctorId] = useState(() => {
+    try {
+      return sessionStorage.getItem('dentalcare_selected_doctor') || 'drg-indira';
+    } catch {
+      return 'drg-indira';
+    }
+  });
+  const [selectedServiceId, setSelectedServiceId] = useState(() => {
+    try {
+
+      return sessionStorage.getItem('dentalcare_selected_service') || 'behel-gigi';
+    } catch {
+      return 'behel-gigi';
+    }
+  });
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('dentalcare_active_page', activePage);
+    } catch { }
+  }, [activePage]);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('dentalcare_selected_doctor', selectedDoctorId);
+    } catch { }
+  }, [selectedDoctorId]);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('dentalcare_selected_service', selectedServiceId);
+    } catch { }
+  }, [selectedServiceId]);
+
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, []);
 
   const handleNavigate = (pageName) => {
     setActivePage(pageName);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   };
 
   const handleSelectDoctor = (doctorId) => {
     setSelectedDoctorId(doctorId);
     setActivePage('DetailDokter');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   };
 
   const handleSelectService = (serviceId) => {
     setSelectedServiceId(serviceId);
     setActivePage('DetailLayanan');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  };
+
+  const renderDetailLayanan = () => {
+    switch (selectedServiceId) {
+      case 'gigi-umum':
+        return <DetailLayananUmum onNavigate={handleNavigate} onSelectService={handleSelectService} />;
+      case 'saluran-akar':
+        return <DetailLayananRoot onNavigate={handleNavigate} onSelectService={handleSelectService} />;
+      case 'pencabutan-gigi':
+      case 'cabut-gigi':
+        return <DetailLayananCabutGigi onNavigate={handleNavigate} onSelectService={handleSelectService} />;
+      case 'gigi-palsu-crown':
+      case 'gigi-palsu':
+        return <DetailLayananGigiPalsu onNavigate={handleNavigate} onSelectService={handleSelectService} />;
+      case 'implan-gigi':
+      case 'implan':
+        return <DetailLayananImplan onNavigate={handleNavigate} onSelectService={handleSelectService} />;
+      case 'estetik-gigi':
+      case 'estetik':
+        return <DetailLayananEstetikGigi onNavigate={handleNavigate} onSelectService={handleSelectService} />;
+      case 'behel-gigi':
+      case 'behel':
+      default:
+        return <DetailLayananBehel onNavigate={handleNavigate} onSelectService={handleSelectService} />;
+    }
   };
 
   const renderContent = () => {
@@ -46,15 +123,10 @@ export default function App() {
       case 'layanan':
         return <Layanan onSelectService={handleSelectService} />;
       case 'detaillayanan':
-        return (
-          <DetailLayanan
-            serviceId={selectedServiceId}
-            onNavigate={handleNavigate}
-          />
-        );
+        return renderDetailLayanan();
       case 'beranda':
       default:
-        return <Beranda />;
+        return <Beranda onNavigate={handleNavigate} onSelectService={handleSelectService} />;
     }
   };
 
@@ -63,8 +135,8 @@ export default function App() {
     activePage === 'DetailDokter'
       ? 'Dokter'
       : activePage === 'DetailLayanan'
-      ? 'Layanan'
-      : activePage;
+        ? 'Layanan'
+        : activePage;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f9f8ff] text-[#333333] font-['Poppins',sans-serif] selection:bg-[#49baff]/20 selection:text-[#49baff]">
@@ -74,9 +146,18 @@ export default function App() {
         onNavigate={handleNavigate}
       />
 
-      {/* 2. Main Page Content (Dinamis: Beranda / Profil / Dokter / DetailDokter / Layanan / DetailLayanan) */}
+      {/* 2. Main Page Content (Dinamis dengan React.lazy Code-Splitting) */}
       <main className="flex-1">
-        {renderContent()}
+        <Suspense
+          fallback={
+            <div className="w-full min-h-[50vh] flex flex-col items-center justify-center gap-3 py-16 animate-fadeIn">
+              <div className="w-9 h-9 border-3 border-[#49baff]/20 border-t-[#49baff] rounded-full animate-spin"></div>
+              <span className="text-xs font-medium text-gray-400">Memuat halaman...</span>
+            </div>
+          }
+        >
+          {renderContent()}
+        </Suspense>
       </main>
 
       {/* 3. Footer Component */}

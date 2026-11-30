@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { WhatsAppIcon } from './Icons';
 
 /**
  * TreatmentModal - Modal Pop Up Rincian Jenis Perawatan & Tabel Harga

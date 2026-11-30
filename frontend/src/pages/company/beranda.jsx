@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import {
   ArrowRightIcon,
   CheckCircleIcon,
@@ -9,7 +9,6 @@ import {
   MapPinIcon,
 } from '../../components/Icons';
 
-// Local Image Assets
 import imgDokterIndira from '../../assets/image/dokter-indira.webp';
 import imgPerawatan from '../../assets/image/perawatan.webp';
 import imgLokasiKlinik from '../../assets/image/Map_klinik.webp';
@@ -18,7 +17,7 @@ import imgRootCanal from '../../assets/image/root-canal-treatment.webp';
 import imgCabutGigi from '../../assets/image/cabut-gigi.webp';
 import imgPerawatanBehel from '../../assets/image/Perawatan-Behel.webp';
 
-export const STATS_DATA = [
+const STATS_DATA = [
   {
     value: "14+",
     title: "Tahun Melayani",
@@ -41,7 +40,7 @@ export const STATS_DATA = [
   }
 ];
 
-export const SERVICES_DATA = [
+const SERVICES_DATA = [
   {
     id: "gigi-umum",
     title: "Perawatan Gigi Umum",
@@ -72,7 +71,7 @@ export const SERVICES_DATA = [
   }
 ];
 
-export const TESTIMONIALS_DATA = [
+const TESTIMONIALS_DATA = [
   {
     id: 1,
     initial: "Z",
@@ -165,6 +164,8 @@ export const TESTIMONIALS_DATA = [
   }
 ];
 
+const TESTI_N = TESTIMONIALS_DATA.length;
+
 const CABANG_1 = {
   label: "Cabang Garuda",
   address: "Jl. Garuda No.21, RT.8/RW.1, Petukangan Sel, Kec. Pesanggrahan, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12270",
@@ -178,43 +179,34 @@ const CABANG_2 = {
 };
 
 export default function Beranda({ onNavigate, onSelectService }) {
-  const [allServicesOpen, setAllServicesOpen] = useState(false);
-
-  // Navigate to Profil page
   const handleLihatSelengkapnya = () => {
     if (onNavigate) onNavigate('Profil');
   };
 
-  // Navigate to Layanan page
   const handleSemuaLayanan = () => {
     if (onNavigate) onNavigate('Layanan');
   };
 
-  // Navigate to detail layanan
   const handleServiceClick = (serviceId) => {
     if (onSelectService) onSelectService(serviceId);
   };
 
-  // Testimonial Carousel — infinite loop via CSS transform
-  const TESTI_N = TESTIMONIALS_DATA.length; // 10
   const cardRefEl = useRef(null);
-  const [cardWidth, setCardWidth] = useState(0);       // px lebar 1 card + gap
-  const [testiIdx, setTestiIdx] = useState(TESTI_N);   // mulai di set tengah (index 10)
-  const [animated, setAnimated] = useState(false);     // mati dulu sampai posisi awal ter-set
+  const [cardWidth, setCardWidth] = useState(0);       
+  const [testiIdx, setTestiIdx] = useState(TESTI_N);   
+  const [animated, setAnimated] = useState(false);     
   const movingRef = useRef(false);
 
-  // Clone 3x biar ada buffer kiri & kanan
   const extendedTesti = [
     ...TESTIMONIALS_DATA,
     ...TESTIMONIALS_DATA,
     ...TESTIMONIALS_DATA,
   ];
 
-  // Ukur lebar card sebelum browser paint pertama kali
   useLayoutEffect(() => {
     const measure = () => {
       if (cardRefEl.current) {
-        setCardWidth(cardRefEl.current.offsetWidth + 24); // 24px = gap-6
+        setCardWidth(cardRefEl.current.offsetWidth + 24); 
       }
     };
     measure();
@@ -222,15 +214,13 @@ export default function Beranda({ onNavigate, onSelectService }) {
     return () => window.removeEventListener('resize', measure);
   }, []);
 
-  // Aktifkan animasi setelah posisi awal (set tengah) ter-apply tanpa animasi
   useEffect(() => {
     if (cardWidth > 0 && !animated) {
       const id = requestAnimationFrame(() => setAnimated(true));
       return () => cancelAnimationFrame(id);
     }
-  }, [cardWidth]);
+  }, [cardWidth, animated]);
 
-  // Deteksi batas: kalau sudah masuk clone zone, teleport diam-diam setelah animasi kelar
   useEffect(() => {
     if (!animated || cardWidth === 0) return;
     if (testiIdx >= TESTI_N * 2) {
@@ -247,12 +237,10 @@ export default function Beranda({ onNavigate, onSelectService }) {
       }, 360);
       return () => clearTimeout(t);
     }
-    // Normal scroll selesai
     const t = setTimeout(() => { movingRef.current = false; }, 360);
     return () => clearTimeout(t);
   }, [testiIdx, animated, cardWidth]);
 
-  // Re-enable animasi setelah teleport diam-diam
   useEffect(() => {
     if (!animated && cardWidth > 0) {
       const id = requestAnimationFrame(() =>
@@ -277,24 +265,11 @@ export default function Beranda({ onNavigate, onSelectService }) {
     setTestiIdx(i => i + 1);
   };
 
-  // Prevent background scroll when modal is active
-  useEffect(() => {
-    if (allServicesOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'auto';
-    }
-  }, [allServicesOpen]);
-
   return (
     <div className="w-full">
-      {/* ========================================================= */}
-      {/* SECTION 1: HERO & STATISTIK                              */}
-      {/* ========================================================= */}
       <section id="beranda" className="relative pt-6 pb-12 sm:pt-10 sm:pb-16 lg:pt-14 lg:pb-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 items-center">
-            {/* Hero Left: Title, Description & CTA (Centered on mobile, left on desktop) */}
             <div className="lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left z-10">
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[46px] font-semibold text-[#49baff] tracking-tight leading-snug sm:leading-[1.18] mb-3 sm:mb-5">
                 Senyum Percaya Diri Berawal dari Gigi Sehat
@@ -315,7 +290,6 @@ export default function Beranda({ onNavigate, onSelectService }) {
               </button>
             </div>
 
-            {/* Hero Right: Asymmetric Shape Photo */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end relative">
               <div className="relative w-full max-w-sm sm:max-w-md lg:max-w-none aspect-[4/3] sm:aspect-square flex items-center justify-center">
                 <div className="absolute inset-0 bg-[#e5ff8f]/40 blur-3xl -z-10 rounded-full scale-95 transform -translate-y-4"></div>
@@ -334,7 +308,6 @@ export default function Beranda({ onNavigate, onSelectService }) {
         </div>
       </section>
 
-      {/* Stats Bar */}
       <section className="bg-[#e5ff8f] py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
@@ -355,13 +328,9 @@ export default function Beranda({ onNavigate, onSelectService }) {
         </div>
       </section>
 
-      {/* ========================================================= */}
-      {/* SECTION 2: LAYANAN KAMI & KONSULTASI DOKTER               */}
-      {/* ========================================================= */}
       <section id="layanan" className="py-12 sm:py-16 lg:py-24 bg-[#f9f8ff]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          {/* Section Header & 'Semua Layanan' Button */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
             <div className="max-w-2xl text-left">
               <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-[#333333] mb-2 sm:mb-3">
@@ -382,7 +351,6 @@ export default function Beranda({ onNavigate, onSelectService }) {
             </button>
           </div>
 
-          {/* 4 Service Cards Grid — lega & nyaman dibaca */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-14 sm:mb-20 lg:mb-24">
             {SERVICES_DATA.map((service) => (
               <div
@@ -411,7 +379,6 @@ export default function Beranda({ onNavigate, onSelectService }) {
             ))}
           </div>
 
-          {/* Banner Konsultasi Tim Dokter */}
           <div id="dokter" className="pt-2 sm:pt-4">
             <div className="text-center max-w-5xl mx-auto mb-6 sm:mb-10">
               <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-[#adc91f] mb-2 sm:mb-3">
@@ -423,7 +390,6 @@ export default function Beranda({ onNavigate, onSelectService }) {
             </div>
 
             <div className="rounded-3xl overflow-hidden shadow-lg border border-slate-100 bg-white grid grid-cols-1 lg:grid-cols-12 lg:h-[367px]">
-              {/* Left Column: Clinic Image */}
               <div className="lg:col-span-5 h-48 sm:h-64 lg:h-full relative overflow-hidden bg-slate-100 flex items-center justify-center text-center">
                 <img
                   src={imgPerawatan}
@@ -433,7 +399,6 @@ export default function Beranda({ onNavigate, onSelectService }) {
                 />
               </div>
 
-              {/* Right Column: Information & WhatsApp Buttons */}
               <div className="lg:col-span-7 bg-[#e5ff8f] p-5 sm:p-7 lg:px-10 lg:py-7 flex flex-col justify-center h-full">
                 <h3 className="text-base sm:text-xl lg:text-2xl font-semibold text-[#93ab19] mb-1">
                   Tim Dokter Kami
@@ -464,7 +429,6 @@ export default function Beranda({ onNavigate, onSelectService }) {
                   </div>
                 </div>
 
-                {/* WhatsApp Action Buttons */}
                 <div className="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 w-full">
                   <a
                     href={CABANG_1.waUrl}
@@ -493,13 +457,9 @@ export default function Beranda({ onNavigate, onSelectService }) {
         </div>
       </section>
 
-      {/* ========================================================= */}
-      {/* SECTION 3: TESTIMONI PASIEN & LOKASI CABANG               */}
-      {/* ========================================================= */}
       <section className="py-12 sm:py-16 lg:py-24 bg-[#f9f8ff]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          {/* Testimoni Subsection */}
           <div className="mb-14 sm:mb-20 lg:mb-24">
             <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
               <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-[#333333] mb-2 sm:mb-3">
@@ -517,9 +477,7 @@ export default function Beranda({ onNavigate, onSelectService }) {
               </p>
             </div>
 
-            {/* Carousel Slider with Peek (Kepotong) Effect */}
             <div className="relative group/slider">
-              {/* Left Arrow Button */}
               <button
                 type="button"
                 onClick={handlePrevTesti}
@@ -529,7 +487,6 @@ export default function Beranda({ onNavigate, onSelectService }) {
                 <ChevronLeftIcon className="w-5 h-5 sm:w-6 sm:h-6" />
               </button>
 
-              {/* Slider Track — transform-based infinite carousel */}
               <div className="overflow-hidden py-3">
                 <div
                   style={{
@@ -578,7 +535,6 @@ export default function Beranda({ onNavigate, onSelectService }) {
                 </div>
               </div>
 
-              {/* Right Arrow Button */}
               <button
                 type="button"
                 onClick={handleNextTesti}
@@ -590,11 +546,9 @@ export default function Beranda({ onNavigate, onSelectService }) {
             </div>
           </div>
 
-          {/* Lokasi Cabang Subsection */}
           <div id="kontak" className="pt-4 sm:pt-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 items-center">
 
-              {/* Left Column: Heading & Addresses */}
               <div className="lg:col-span-6 flex flex-col items-start text-left">
                 <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-[#333333] mb-2 sm:mb-3 leading-tight">
                   Temukan <span className="text-[#49baff]">IN Dental</span>{' '}
@@ -605,7 +559,6 @@ export default function Beranda({ onNavigate, onSelectService }) {
                   Kami hadir di berbagai kota. Cek cabang terdekat dari lokasi Anda sekarang.
                 </p>
 
-                {/* Cabang 1 */}
                 <div className="flex items-start gap-3 sm:gap-4 mb-5 sm:mb-7 group">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#adc91f] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
                     <MapPinIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
@@ -627,7 +580,6 @@ export default function Beranda({ onNavigate, onSelectService }) {
                   </div>
                 </div>
 
-                {/* Cabang 2 */}
                 <div className="flex items-start gap-3 sm:gap-4 group">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#adc91f] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
                     <MapPinIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
@@ -650,7 +602,6 @@ export default function Beranda({ onNavigate, onSelectService }) {
                 </div>
               </div>
 
-              {/* Right Column: Photo Card */}
               <div className="lg:col-span-6">
                 <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl bg-slate-100 aspect-[4/3] sm:aspect-[16/11] flex items-center justify-center text-center">
                   <img

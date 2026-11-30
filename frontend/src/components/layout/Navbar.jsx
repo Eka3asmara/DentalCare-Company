@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import logoKlinik from '../../assets/image/logo-indentalcare.webp';
 
 export default function Navbar({ activePage = 'Beranda', onNavigate }) {
@@ -6,7 +6,6 @@ export default function Navbar({ activePage = 'Beranda', onNavigate }) {
   const menuRef = useRef(null);
   const buttonRef = useRef(null);
 
-  // Menutup menu mobile saat user klik di mana saja di luar menu, saat scroll, atau menekan Escape
   useEffect(() => {
     if (!mobileMenuOpen) return;
 
@@ -53,7 +52,6 @@ export default function Navbar({ activePage = 'Beranda', onNavigate }) {
   const handleNavClick = (item) => {
     setMobileMenuOpen(false);
 
-    // Jika memilih Kontak — scroll ke section "Konsultasikan Kebutuhan Gigi"
     if (item.label.toLowerCase() === 'kontak') {
       if (activePage.toLowerCase() === 'beranda') {
         const el = document.getElementById('dokter');
@@ -75,7 +73,6 @@ export default function Navbar({ activePage = 'Beranda', onNavigate }) {
       }
     }
 
-    // Navigasi ke halaman lain (Beranda, Profil, Dokter, Layanan) -> Selalu buka di posisi paling atas
     if (onNavigate) {
       onNavigate(item.label);
     }
@@ -85,7 +82,6 @@ export default function Navbar({ activePage = 'Beranda', onNavigate }) {
   return (
     <header className="sticky top-0 z-40 bg-[#ffffff] backdrop-blur-md border-b border-slate-100 transition-all relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-        {/* Brand Logo */}
         <div
           onClick={() => handleNavClick({ label: 'Beranda', id: 'beranda' })}
           className="flex items-center gap-2 sm:gap-3 cursor-pointer group select-none"
@@ -109,7 +105,6 @@ export default function Navbar({ activePage = 'Beranda', onNavigate }) {
           </div>
         </div>
 
-        {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-6 lg:gap-8">
           {navItems.map((item) => {
             const isActive = activePage.toLowerCase() === item.label.toLowerCase();
@@ -128,7 +123,6 @@ export default function Navbar({ activePage = 'Beranda', onNavigate }) {
           })}
         </nav>
 
-        {/* Mobile Hamburger Button */}
         <div className="md:hidden flex items-center">
           <button
             ref={buttonRef}
@@ -150,17 +144,14 @@ export default function Navbar({ activePage = 'Beranda', onNavigate }) {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu (Overlays page content without pushing it down) */}
       {mobileMenuOpen && (
         <>
-          {/* Backdrop overlay di bawah menu untuk menutup saat diklik di luar */}
           <div
             className="fixed inset-0 top-16 sm:top-20 z-40 bg-black/25 backdrop-blur-xs md:hidden animate-fadeIn cursor-pointer"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
 
-          {/* Floating Dropdown Menu */}
           <div
             ref={menuRef}
             className="absolute top-full left-0 right-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 pt-2 pb-5 space-y-1.5 shadow-xl animate-fadeIn"

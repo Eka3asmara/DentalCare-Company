@@ -1,4 +1,3 @@
-import React from 'react';
 import { MapPinIcon, PhoneIcon, MailIcon, TikTokIcon, InstagramIcon } from '../Icons';
 
 export default function Footer({ onNavigate }) {
@@ -38,10 +37,8 @@ export default function Footer({ onNavigate }) {
     <footer className="bg-[#e5ff8f] text-[#333333] pt-10 sm:pt-14 pb-8 sm:pb-10 border-t border-[#adc91f]/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* 4 Columns Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 pb-8 sm:pb-12 border-b border-[#adc91f]/25">
 
-          {/* Column 1: Navigasi (lg:col-span-2) */}
           <div className="lg:col-span-2">
             <h4 className="text-sm sm:text-base font-semibold text-[#7c9e10] mb-3 sm:mb-5">
               Navigasi
@@ -86,14 +83,12 @@ export default function Footer({ onNavigate }) {
             </ul>
           </div>
 
-          {/* Column 2: Lokasi Cabang (lg:col-span-4) */}
           <div className="lg:col-span-4">
             <h4 className="text-sm sm:text-base font-semibold text-[#7c9e10] mb-3 sm:mb-5">
               Lokasi Cabang
             </h4>
 
             <div className="space-y-4 sm:space-y-5 text-xs sm:text-sm text-[#333333]">
-              {/* Cabang 1 */}
               <div>
                 <div className="flex items-center gap-2 font-medium mb-1 text-[#333333]">
                   <MapPinIcon className="w-4 h-4 text-[#333333] shrink-0" />
@@ -104,7 +99,6 @@ export default function Footer({ onNavigate }) {
                 </p>
               </div>
 
-              {/* Cabang 2 */}
               <div>
                 <div className="flex items-center gap-2 font-medium mb-1 text-[#333333]">
                   <MapPinIcon className="w-4 h-4 text-[#333333] shrink-0" />
@@ -117,14 +111,12 @@ export default function Footer({ onNavigate }) {
             </div>
           </div>
 
-          {/* Column 3: Kontak (lg:col-span-4) */}
           <div className="lg:col-span-4">
             <h4 className="text-sm sm:text-base font-semibold text-[#7c9e10] mb-3 sm:mb-5">
               Kontak
             </h4>
 
             <div className="space-y-4 sm:space-y-5 text-xs sm:text-sm text-[#333333]">
-              {/* Kontak Cabang 1 */}
               <div>
                 <h5 className="font-medium mb-1.5 text-[#333333]">
                   Kontak Cabang Garuda
@@ -147,7 +139,6 @@ export default function Footer({ onNavigate }) {
                 </div>
               </div>
 
-              {/* Kontak Cabang 2 */}
               <div>
                 <h5 className="font-medium mb-1.5 text-[#333333]">
                   Kontak Cabang Muchtar
@@ -172,14 +163,12 @@ export default function Footer({ onNavigate }) {
             </div>
           </div>
 
-          {/* Column 4: Ikuti Media Sosial Kami (lg:col-span-2) */}
           <div className="lg:col-span-2">
             <h4 className="text-sm sm:text-base font-semibold text-[#7c9e10] mb-3 sm:mb-5">
               Ikuti Media Sosial Kami
             </h4>
 
             <div className="flex items-center gap-3">
-              {/* TikTok */}
               <a
                 href="https://tiktok.com/@in.dental.care.cl"
                 target="_blank"
@@ -190,7 +179,6 @@ export default function Footer({ onNavigate }) {
                 <TikTokIcon className="w-4 h-4 text-white" />
               </a>
 
-              {/* Instagram */}
               <a
                 href="https://instagram.com/indentalcareclinic"
                 target="_blank"
@@ -205,7 +193,6 @@ export default function Footer({ onNavigate }) {
 
         </div>
 
-        {/* Copyright */}
         <div className="pt-8 text-center">
           <p className="text-xs sm:text-sm font-base text-[#333333]/80">
             &copy; 2026 IN Dental Care

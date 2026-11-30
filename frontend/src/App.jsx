@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Beranda from './pages/company/beranda';
@@ -43,19 +43,25 @@ export default function App() {
   useEffect(() => {
     try {
       sessionStorage.setItem('dentalcare_active_page', activePage);
-    } catch { }
+    } catch {
+      // ignore
+    }
   }, [activePage]);
 
   useEffect(() => {
     try {
       sessionStorage.setItem('dentalcare_selected_doctor', selectedDoctorId);
-    } catch { }
+    } catch {
+      // ignore
+    }
   }, [selectedDoctorId]);
 
   useEffect(() => {
     try {
       sessionStorage.setItem('dentalcare_selected_service', selectedServiceId);
-    } catch { }
+    } catch {
+      // ignore
+    }
   }, [selectedServiceId]);
 
   useEffect(() => {

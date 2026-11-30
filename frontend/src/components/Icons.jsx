@@ -1,5 +1,3 @@
-import React from 'react';
-
 export function ToothLogoIcon({ className = "w-9 h-9" }) {
   return (
     <svg className={className} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">

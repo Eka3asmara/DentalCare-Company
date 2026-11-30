@@ -1,5 +1,5 @@
-import { useState, useMemo } from 'react';
-import { SERVICES_PAGE_DATA } from './layanan';
+import { useState } from 'react';
+import { getRandomRecommendedServices } from './servicesData';
 import TreatmentModal from '../../components/TreatmentModal';
 
 import imgGigiRusakParah from '../../assets/image/Gigi-Rusak-Parah.webp';
@@ -13,7 +13,7 @@ import imgCabutGigiSusu from '../../assets/image/cabut-anak.webp';
 import imgImpaksiGigi from '../../assets/image/cabut-bungsu.webp';
 import imgKontrolPasca from '../../assets/image/setelah-cabut.webp';
 
-export const CONDITIONS = [
+const CONDITIONS = [
   {
     id: 1,
     title: "Gigi Rusak Parah",
@@ -41,7 +41,7 @@ export const CONDITIONS = [
   }
 ];
 
-export const TREATMENT_TYPES = [
+const TREATMENT_TYPES = [
   {
     id: "cabut-dewasa",
     title: "Cabut Gigi Dewasa",
@@ -59,7 +59,7 @@ export const TREATMENT_TYPES = [
   }
 ];
 
-export const TREATMENT_TYPES_MODAL_DATA = {
+const TREATMENT_TYPES_MODAL_DATA = {
   "cabut-dewasa": {
     id: "cabut-dewasa",
     title: "Cabut Gigi Dewasa",
@@ -102,15 +102,7 @@ export default function DetailLayananCabutGigi({ onNavigate, onSelectService }) 
   const [modalOpen, setModalOpen] = useState(false);
   const [activeTreatment, setActiveTreatment] = useState(null);
 
-  const recommendedServices = useMemo(() => {
-    const remaining = SERVICES_PAGE_DATA.filter((s) => s.id !== 'pencabutan-gigi');
-    const shuffled = [...remaining];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled.slice(0, 3);
-  }, []);
+  const [recommendedServices] = useState(() => getRandomRecommendedServices('pencabutan-gigi'));
 
   const handleOpenModal = (treatmentId) => {
     const data = TREATMENT_TYPES_MODAL_DATA[treatmentId];
@@ -128,9 +120,6 @@ export default function DetailLayananCabutGigi({ onNavigate, onSelectService }) 
   return (
     <div className="w-full bg-[#f9f8ff]">
 
-      {/* ========================================================= */}
-      {/* SECTION 1: HERO DETAIL LAYANAN (Latar Brand Lime #e5ff8f) */}
-      {/* ========================================================= */}
       <section className="bg-[#e5ff8f] py-6 sm:py-10 lg:py-16 text-center border-b border-[#adc91f]/30">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-[40px] font-semibold text-[#93ab19] mb-3 sm:mb-4 tracking-tight">
@@ -142,9 +131,6 @@ export default function DetailLayananCabutGigi({ onNavigate, onSelectService }) 
         </div>
       </section>
 
-      {/* ========================================================= */}
-      {/* SECTION 2: KONDISI GIGI YANG MEMBUTUHKAN PERAWATAN        */}
-      {/* ========================================================= */}
       <section className="py-8 sm:py-12 lg:py-18">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -152,7 +138,6 @@ export default function DetailLayananCabutGigi({ onNavigate, onSelectService }) 
             Kondisi Gigi Yang Membutuhkan Tindakan Pencabutan
           </h2>
 
-          {/* 8 Grid Cards (4 Kolom di Desktop, 2 Baris) */}
           <div
             className={
               CONDITIONS.length < 5
@@ -197,14 +182,10 @@ export default function DetailLayananCabutGigi({ onNavigate, onSelectService }) 
         </div>
       </section>
 
-      {/* ========================================================= */}
-      {/* SECTION 3: MANFAAT PERAWATAN (2 Kolom)                    */}
-      {/* ========================================================= */}
       <section className="py-8 sm:py-10 lg:py-16 bg-white/60 border-y border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
 
-            {/* Left: Treatment Photo */}
             <div className="lg:col-span-5">
               <div className="rounded-3xl overflow-hidden card-shadow aspect-[4/3] bg-slate-100 border border-slate-100 flex items-center justify-center text-center">
                 <img
@@ -215,7 +196,6 @@ export default function DetailLayananCabutGigi({ onNavigate, onSelectService }) 
               </div>
             </div>
 
-            {/* Right: Numbered Benefits */}
             <div className="lg:col-span-7 flex flex-col justify-center">
               <h2 className="text-base sm:text-xl md:text-2xl font-semibold text-[#333333] mb-3 sm:mb-5">
                 Manfaat Tindakan Pencabutan Gigi
@@ -245,9 +225,6 @@ export default function DetailLayananCabutGigi({ onNavigate, onSelectService }) 
         </div>
       </section>
 
-      {/* ========================================================= */}
-      {/* SECTION 4: TEMUKAN JENIS / TINDAKAN PERAWATAN             */}
-      {/* ========================================================= */}
       <section className="py-8 sm:py-12 lg:py-18">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -255,7 +232,6 @@ export default function DetailLayananCabutGigi({ onNavigate, onSelectService }) 
             Pilihan Tindakan Pencabutan Gigi
           </h2>
 
-          {/* 3 Cards Grid — klik untuk buka popup rincian & harga */}
           <div className="grid grid-cols-1 md:grid-cols-3 max-w-5xl mx-auto gap-4 sm:gap-6">
             {TREATMENT_TYPES.map((type) => (
               <button
@@ -285,14 +261,10 @@ export default function DetailLayananCabutGigi({ onNavigate, onSelectService }) 
         </div>
       </section>
 
-      {/* ========================================================= */}
-      {/* SECTION 5: PANDUAN / PERAWATAN PASCA TINDAKAN             */}
-      {/* ========================================================= */}
       <section className="py-8 sm:py-10 lg:py-16 bg-white/60 border-y border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
 
-            {/* Left: Post-treatment Photo */}
             <div className="lg:col-span-5">
               <div className="rounded-3xl overflow-hidden card-shadow aspect-[4/3] bg-slate-100 border border-slate-100">
                 <img
@@ -303,7 +275,6 @@ export default function DetailLayananCabutGigi({ onNavigate, onSelectService }) 
               </div>
             </div>
 
-            {/* Right: Info & 3 Points */}
             <div className="lg:col-span-7 flex flex-col justify-center">
               <h2 className="text-base sm:text-xl md:text-2xl font-semibold text-[#333333] mb-2 sm:mb-3">
                 Perawatan Setelah Pencabutan Gigi
@@ -334,9 +305,6 @@ export default function DetailLayananCabutGigi({ onNavigate, onSelectService }) 
         </div>
       </section>
 
-      {/* ========================================================= */}
-      {/* SECTION 6: REKOMENDASI LAYANAN LAINNYA                    */}
-      {/* ========================================================= */}
       <section className="py-10 sm:py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -349,7 +317,6 @@ export default function DetailLayananCabutGigi({ onNavigate, onSelectService }) 
             </p>
           </div>
 
-          {/* 3 Recommended Service Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             {recommendedServices.map((rec) => (
               <div
@@ -388,9 +355,6 @@ export default function DetailLayananCabutGigi({ onNavigate, onSelectService }) 
         </div>
       </section>
 
-      {/* ========================================================= */}
-      {/* TREATMENT MODAL POPUP — Jenis & Harga Perawatan           */}
-      {/* ========================================================= */}
       <TreatmentModal
         isOpen={modalOpen}
         onClose={handleCloseModal}

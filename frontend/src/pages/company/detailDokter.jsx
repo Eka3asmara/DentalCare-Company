@@ -1,8 +1,14 @@
 import { DOCTORS_DATA } from './doctorsData';
 import {
   ClockIcon,
-  AlertCircleIcon
+  AlertCircleIcon,
+  WhatsAppIcon
 } from '../../components/Icons';
+
+const ADMIN_BRANCHES = [
+  { label: 'Admin Cabang Garuda', branchName: 'Cabang Garuda', phone: '628121915700' },
+  { label: 'Admin Cabang Muchtar Raya', branchName: 'Cabang Muchtar Raya', phone: '628119239700' }
+];
 
 export default function DetailDokter({ doctorId = 'drg-indira', onNavigate }) {
   const doctor = DOCTORS_DATA.find((d) => d.id === doctorId) || DOCTORS_DATA[0];
@@ -59,6 +65,36 @@ export default function DetailDokter({ doctorId = 'drg-indira', onNavigate }) {
             <p className="text-xs sm:text-sm md:text-base text-[#333333]/90 leading-relaxed mb-5 sm:mb-6 max-w-2xl font-normal">
               {doctor.bio}
             </p>
+
+            {doctor.consultationNote && (
+              <div className="mb-4 sm:mb-5 md:mb-6 max-w-2xl">
+                <h3 className="text-xs sm:text-sm md:text-base lg:text-lg font-semibold text-[#49baff] mb-2 sm:mb-2.5 md:mb-3">
+                  Informasi Konsultasi
+                </h3>
+                <div className="bg-[#ece8ff] rounded-xl sm:rounded-2xl p-3.5 sm:p-4 md:p-5 border border-[#0584bc] card-shadow">
+                  <p className="text-xs sm:text-sm text-[#333333] leading-relaxed mb-3.5 sm:mb-4">
+                    {doctor.consultationNote}
+                  </p>
+                  <div className="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 w-full">
+                    {ADMIN_BRANCHES.map((branch) => {
+                      const message = `Halo Admin In Dental Care ${branch.branchName}\n\nSaya membutuhkan konsultasi dan penanganan bedah mulut dengan ${doctor.name}. Mohon informasi apakah beliau dapat dijadwalkan. Terima Kasih`;
+                      return (
+                        <a
+                          key={branch.phone}
+                          href={`https://wa.me/${branch.phone}?text=${encodeURIComponent(message)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 bg-[#31cc1e] hover:bg-[#39e824] text-white text-xs sm:text-sm font-semibold rounded-xl shadow hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 text-center cursor-pointer"
+                        >
+                          <WhatsAppIcon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+                          <span>{branch.label}</span>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
 
             {doctor.schedulesBranch1 && doctor.schedulesBranch1.length > 0 && (
               <div className="mb-4 sm:mb-5 md:mb-6">

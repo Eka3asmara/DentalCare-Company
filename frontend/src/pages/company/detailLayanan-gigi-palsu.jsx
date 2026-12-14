@@ -47,11 +47,11 @@ const TREATMENT_TYPES_MODAL_DATA = {
     title: "Gigi Palsu Lepasan",
     image: imgGigiPalsu,
     desc1: "Gigi tiruan lepasan adalah solusi penggantian gigi yang hilang yang dapat dilepas dan dipasang sendiri secara praktis oleh pasien.",
-    desc2: "Tersedia pilihan bahan Akrilik ekonomis, Valplast lentur tanpa kawat logam, Thermosen / FRS / Acryplast berkekuatan tinggi, serta Frame logam yang kokoh dan presisi.",
+    desc2: "Tersedia pilihan bahan Akrilik ekonomis, Valpast lentur tanpa kawat logam, Thermosen / FRS / Acryplast berkekuatan tinggi, serta Frame logam yang kokoh dan presisi.",
     headers: ["Jenis Gigi Palsu", "Harga"],
     pricing: [
       { name: "Akrilik", price: "Rp1.500.000–Rp2.000.000" },
-      { name: "Valplast", price: "Rp2.000.000–Rp2.500.000" },
+      { name: "Valpast", price: "Rp2.000.000–Rp2.500.000" },
       { name: "Thermosen / FRS / Acryplast", price: "Rp2.500.000–Rp3.000.000" },
       { name: "Frame", price: "Rp3.000.000–Rp3.500.000" }
     ]

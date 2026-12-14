@@ -8,7 +8,6 @@ import imgGigiBerlubangParah from '../../assets/image/Gigi-Berlubang-Parah.webp'
 import imgGigiTerkikis from '../../assets/image/Gigi-Terkikis.webp';
 
 import imgGigiPalsu from '../../assets/image/gigi-palsu-lepasan.webp';
-import imgGigiPalsuCrown from '../../assets/image/crown-gigi.webp';
 import imgKontrolPasca from '../../assets/image/setelah-palsu.webp';
 
 const CONDITIONS = [
@@ -39,11 +38,6 @@ const TREATMENT_TYPES = [
     id: "gigi-palsu-lepasan",
     title: "Gigi Palsu Lepasan",
     image: imgGigiPalsu
-  },
-  {
-    id: "crown-gigi",
-    title: "Crown Gigi",
-    image: imgGigiPalsuCrown
   }
 ];
 
@@ -61,19 +55,6 @@ const TREATMENT_TYPES_MODAL_DATA = {
       { name: "Thermosen / FRS / Acryplast", price: "Rp2.500.000–Rp3.000.000" },
       { name: "Frame", price: "Rp3.000.000–Rp3.500.000" }
     ]
-  },
-  "crown-gigi": {
-    id: "crown-gigi",
-    title: "Crown Gigi",
-    image: imgGigiPalsuCrown,
-    desc1: "Crown gigi (mahkota tiruan) adalah selubung pelindung yang dipasang menutupi seluruh permukaan gigi yang rusak parah atau rapuh setelah perawatan saluran akar.",
-    desc2: "Mengembalikan bentuk, ukuran, kekuatan, serta estetika gigi asli dengan berbagai pilihan bahan unggulan seperti PFM, Porcelain / E-max, dan Zirconia / PFZ.",
-    headers: ["Jenis Crown", "Bahan", "Harga"],
-    pricing: [
-      { name: "Crown Gigi", material: "PFM", price: "Rp2.000.000" },
-      { name: "Crown Gigi", material: "Porcelain / E-max", price: "Rp3.000.000" },
-      { name: "Crown Gigi", material: "Zirconia / PFZ", price: "Rp3.500.000" }
-    ]
   }
 };
 
@@ -81,7 +62,7 @@ export default function DetailLayananGigiPalsu({ onNavigate, onSelectService }) 
   const [modalOpen, setModalOpen] = useState(false);
   const [activeTreatment, setActiveTreatment] = useState(null);
 
-  const [recommendedServices] = useState(() => getRandomRecommendedServices('gigi-palsu-crown'));
+  const [recommendedServices] = useState(() => getRandomRecommendedServices('gigi-palsu'));
 
   const handleOpenModal = (treatmentId) => {
     const data = TREATMENT_TYPES_MODAL_DATA[treatmentId];
@@ -102,7 +83,7 @@ export default function DetailLayananGigiPalsu({ onNavigate, onSelectService }) 
       <section className="bg-[#e5ff8f] py-6 sm:py-10 lg:py-16 text-center border-b border-[#adc91f]/30">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-[40px] font-semibold text-[#93ab19] mb-3 sm:mb-4 tracking-tight">
-            Gigi Palsu dan Crown
+            Gigi Palsu
           </h1>
           <p className="text-xs sm:text-sm md:text-base text-[#333333]/90 leading-relaxed max-w-4xl mx-auto px-2 sm:px-0">
             Perawatan untuk menggantikan gigi yang hilang serta memperbaiki bentuk, fungsi, dan struktur gigi menggunakan bahan restorasi tertentu.
@@ -114,7 +95,7 @@ export default function DetailLayananGigiPalsu({ onNavigate, onSelectService }) 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <h2 className="text-base sm:text-xl lg:text-2xl font-semibold text-[#49baff] text-center mb-4 sm:mb-8 max-w-3xl mx-auto leading-snug">
-            Kondisi Gigi Yang Membutuhkan Gigi Palsu & Crown
+            Kondisi Gigi Yang Membutuhkan Gigi Palsu
           </h2>
 
           <div
@@ -169,7 +150,7 @@ export default function DetailLayananGigiPalsu({ onNavigate, onSelectService }) 
               <div className="rounded-3xl overflow-hidden card-shadow aspect-[4/3] bg-slate-100 border border-slate-100 flex items-center justify-center text-center">
                 <img
                   src={imgGigiPalsu}
-                  alt="Manfaat Gigi Palsu dan Crown"
+                  alt="Manfaat Gigi Palsu"
                   className="w-full h-full object-cover flex items-center justify-center text-center text-xs sm:text-sm text-gray-500 font-medium"
                 />
               </div>
@@ -177,7 +158,7 @@ export default function DetailLayananGigiPalsu({ onNavigate, onSelectService }) 
 
             <div className="lg:col-span-7 flex flex-col justify-center">
               <h2 className="text-base sm:text-xl md:text-2xl font-semibold text-[#333333] mb-3 sm:mb-5">
-                Manfaat Gigi Palsu dan Crown
+                Manfaat Gigi Palsu
               </h2>
 
               <div className="space-y-4">
@@ -208,10 +189,10 @@ export default function DetailLayananGigiPalsu({ onNavigate, onSelectService }) 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <h2 className="text-base sm:text-xl lg:text-2xl font-semibold text-[#49baff] text-center mb-4 sm:mb-8 max-w-3xl mx-auto leading-snug">
-            Pilihan Tindakan Gigi Palsu dan Crown
+            Pilihan Tindakan Gigi Palsu
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 max-w-xs sm:max-w-sm mx-auto gap-4 sm:gap-6">
             {TREATMENT_TYPES.map((type) => (
               <button
                 key={type.id}
@@ -248,7 +229,7 @@ export default function DetailLayananGigiPalsu({ onNavigate, onSelectService }) 
               <div className="rounded-3xl overflow-hidden card-shadow aspect-[4/3] bg-slate-100 border border-slate-100">
                 <img
                   src={imgKontrolPasca}
-                  alt="Cara Merawat Gigi Palsu dan Crown"
+                  alt="Cara Merawat Gigi Palsu"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -256,7 +237,7 @@ export default function DetailLayananGigiPalsu({ onNavigate, onSelectService }) 
 
             <div className="lg:col-span-7 flex flex-col justify-center">
               <h2 className="text-base sm:text-xl md:text-2xl font-semibold text-[#333333] mb-2 sm:mb-3">
-                Perawatan Setelah Pemasangan Gigi Palsu dan Crown
+                Perawatan Setelah Pemasangan Gigi Palsu
               </h2>
               <p className="text-xs sm:text-sm md:text-base text-[#333333]/90 leading-relaxed mb-3 sm:mb-5">
                 Setelah pemasangan gigi palsu dan crown, pasien perlu menjaga kebersihan serta memperhatikan kondisi gigi dan jaringan mulut agar hasil perawatan tetap nyaman dan bertahan lama. Pasien juga dianjurkan mengikuti petunjuk dokter gigi dan melakukan pemeriksaan berkala.

@@ -2,7 +2,8 @@ import imgScalling from '../../assets/image/scalling-gigi.webp';
 import imgRootCanal from '../../assets/image/root-canal-treatment.webp';
 import imgCabutGigi from '../../assets/image/cabut-gigi.webp';
 import imgBehel from '../../assets/image/Perawatan-Behel.webp';
-import imgGigiPalsu from '../../assets/image/Gigi-Palsu-dan-Crown.webp';
+import imgGigiPalsu from '../../assets/image/gigi-palsu-lepasan.webp';
+import imgCrownGigi from '../../assets/image/crown-gigi.webp';
 import imgImplan from '../../assets/image/implan-gigi.webp';
 import imgEstetik from '../../assets/image/Perawatan-estetik.webp';
 
@@ -36,10 +37,17 @@ export const SERVICES_PAGE_DATA = [
     category: "Bedah Mulut"
   },
   {
-    id: "gigi-palsu-crown",
-    title: "Gigi Palsu dan Crown",
-    description: "Perawatan untuk menggantikan gigi yang hilang serta memperbaiki bentuk, fungsi, dan struktur gigi menggunakan bahan restorasi tertentu.",
+    id: "gigi-palsu",
+    title: "Gigi Palsu",
+    description: "Perawatan untuk menggantikan gigi yang hilang serta mengembalikan fungsi pengunyahan, bicara, dan estetika senyum.",
     image: imgGigiPalsu,
+    category: "Prostodonsia"
+  },
+  {
+    id: "crown-gigi",
+    title: "Crown Gigi",
+    description: "Perawatan untuk memperbaiki bentuk, kekuatan, dan struktur gigi yang rusak atau rapuh menggunakan mahkota tiruan.",
+    image: imgCrownGigi,
     category: "Prostodonsia"
   },
   {

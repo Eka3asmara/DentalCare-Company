@@ -118,14 +118,14 @@ export default function TreatmentModal({ isOpen, onClose, treatment }) {
 
           {/* Paragraph 1 */}
           {treatment.desc1 && (
-            <p className="text-[11px] sm:text-xs md:text-sm text-[#333333] leading-relaxed mb-2 sm:mb-3">
+            <p className="text-sm sm:text-base text-[#333333] leading-relaxed mb-2 sm:mb-3">
               {treatment.desc1}
             </p>
           )}
 
           {/* Paragraph 2 */}
           {treatment.desc2 && (
-            <p className="text-[11px] sm:text-xs md:text-sm text-[#333333] leading-relaxed mb-3 sm:mb-4">
+            <p className="text-sm sm:text-base text-[#333333] leading-relaxed mb-3 sm:mb-4">
               {treatment.desc2}
             </p>
           )}
@@ -139,13 +139,13 @@ export default function TreatmentModal({ isOpen, onClose, treatment }) {
           <div className="border border-slate-200 rounded-xl sm:rounded-2xl overflow-hidden bg-white mb-3 sm:mb-4 shadow-2xs">
             {/* Table Header */}
             {isThreeColumns ? (
-              <div className="grid grid-cols-12 px-2.5 sm:px-4 md:px-5 py-2 sm:py-2.5 border-b border-slate-200 text-[10px] sm:text-xs md:text-sm font-bold text-[#333333] bg-slate-50/70">
+              <div className="grid grid-cols-12 px-2.5 sm:px-4 md:px-5 py-2 sm:py-2.5 border-b border-slate-200 text-xs sm:text-sm md:text-base font-bold text-[#333333] bg-slate-50/70">
                 <div className="col-span-5 text-left">{headers[0]}</div>
                 <div className="col-span-3 text-center">{headers[1]}</div>
                 <div className="col-span-4 text-right">{headers[2]}</div>
               </div>
             ) : (
-              <div className="grid grid-cols-12 px-2.5 sm:px-4 md:px-5 py-2 sm:py-2.5 border-b border-slate-200 text-[10px] sm:text-xs md:text-sm font-bold text-[#333333] bg-slate-50/70">
+              <div className="grid grid-cols-12 px-2.5 sm:px-4 md:px-5 py-2 sm:py-2.5 border-b border-slate-200 text-xs sm:text-sm md:text-base font-bold text-[#333333] bg-slate-50/70">
                 <div className="col-span-7 text-left">{headers[0]}</div>
                 <div className="col-span-5 text-right">{headers[1]}</div>
               </div>
@@ -158,7 +158,7 @@ export default function TreatmentModal({ isOpen, onClose, treatment }) {
                   return (
                     <div
                       key={idx}
-                      className="grid grid-cols-12 px-2.5 sm:px-4 md:px-5 py-2 sm:py-2.5 items-center text-[10px] sm:text-xs md:text-sm hover:bg-slate-50/60 transition-colors"
+                      className="grid grid-cols-12 px-2.5 sm:px-4 md:px-5 py-2 sm:py-2.5 items-center text-xs sm:text-sm md:text-base hover:bg-slate-50/60 transition-colors"
                     >
                       {/* Column 1: Jenis */}
                       <div className="col-span-5 font-medium text-[#333333] pr-1">
@@ -182,7 +182,7 @@ export default function TreatmentModal({ isOpen, onClose, treatment }) {
                 return (
                   <div
                     key={idx}
-                    className="grid grid-cols-12 px-2.5 sm:px-4 md:px-5 py-2 sm:py-2.5 items-center text-[10px] sm:text-xs md:text-sm hover:bg-slate-50/60 transition-colors"
+                    className="grid grid-cols-12 px-2.5 sm:px-4 md:px-5 py-2 sm:py-2.5 items-center text-xs sm:text-sm md:text-base hover:bg-slate-50/60 transition-colors"
                   >
                     {/* Column 1: Item Name / Tingkat / Ukuran */}
                     <div className="col-span-7 font-medium text-[#333333] pr-1">

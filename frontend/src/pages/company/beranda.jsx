@@ -196,6 +196,7 @@ export default function Beranda({ onNavigate, onSelectService }) {
   const [testiIdx, setTestiIdx] = useState(TESTI_N);   
   const [animated, setAnimated] = useState(false);     
   const movingRef = useRef(false);
+  const touchStartRef = useRef({ x: 0, y: 0 });
 
   const extendedTesti = [
     ...TESTIMONIALS_DATA,
@@ -263,6 +264,25 @@ export default function Beranda({ onNavigate, onSelectService }) {
     if (movingRef.current || !animated || cardWidth === 0) return;
     movingRef.current = true;
     setTestiIdx(i => i + 1);
+  };
+
+  const handleTestiTouchStart = (event) => {
+    const touch = event.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTestiTouchEnd = (event) => {
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - touchStartRef.current.x;
+    const deltaY = touch.clientY - touchStartRef.current.y;
+
+    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) return;
+
+    if (deltaX < 0) {
+      handleNextTesti();
+    } else {
+      handlePrevTesti();
+    }
   };
 
   return (
@@ -413,8 +433,8 @@ export default function Beranda({ onNavigate, onSelectService }) {
                       <CheckCircleIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#93ab19]" />
                     </div>
                     <div>
-                      <p className="font-medium text-[#93ab19] text-xs sm:text-sm md:text-base">Dokter Gigi Umum</p>
-                      <p className="text-[#333333]/80 text-[11px] sm:text-xs">Pemeriksaan dan perawatan gigi dasar.</p>
+                      <p className="font-semibold text-[#93ab19] text-xs sm:text-sm md:text-base">Dokter Gigi Umum</p>
+                      <p className="text-[#333333]/80 text-xs sm:text-sm">Pemeriksaan dan perawatan gigi dasar.</p>
                     </div>
                   </div>
 
@@ -423,8 +443,8 @@ export default function Beranda({ onNavigate, onSelectService }) {
                       <CheckCircleIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#93ab19]" />
                     </div>
                     <div>
-                      <p className="font-medium text-[#93ab19] text-xs sm:text-sm md:text-base">Dokter Spesialis Bedah Mulut</p>
-                      <p className="text-[#333333]/80 text-[11px] sm:text-xs">Layanan bedah gigi dan mulut.</p>
+                      <p className="font-semibold text-[#93ab19] text-xs sm:text-sm md:text-base">Dokter Spesialis Bedah Mulut</p>
+                      <p className="text-[#333333]/80 text-xs sm:text-sm">Layanan bedah gigi dan mulut.</p>
                     </div>
                   </div>
                 </div>
@@ -434,7 +454,7 @@ export default function Beranda({ onNavigate, onSelectService }) {
                     href={CABANG_1.waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 bg-[#31cc1e] hover:bg-[#39e824] text-white text-xs sm:text-sm font-semibold rounded-xl shadow hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 text-center cursor-pointer"
+                    className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-3.5 bg-[#31cc1e] hover:bg-[#39e824] text-white text-xs sm:text-sm font-semibold rounded-xl shadow hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 text-center cursor-pointer"
                   >
                     <WhatsAppIcon className="w-4 h-4 sm:w-5 sm:h-5" />
                     <span>Cabang Garuda</span>
@@ -444,7 +464,7 @@ export default function Beranda({ onNavigate, onSelectService }) {
                     href={CABANG_2.waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 bg-[#31cc1e] hover:bg-[#39e824] text-white text-xs sm:text-sm font-semibold rounded-xl shadow hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 text-center cursor-pointer"
+                    className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-3.5 bg-[#31cc1e] hover:bg-[#39e824] text-white text-xs sm:text-sm font-semibold rounded-xl shadow hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 text-center cursor-pointer"
                   >
                     <WhatsAppIcon className="w-4 h-4 sm:w-5 sm:h-5" />
                     <span>Cabang Muchtar</span>
@@ -487,7 +507,12 @@ export default function Beranda({ onNavigate, onSelectService }) {
                 <ChevronLeftIcon className="w-5 h-5 sm:w-6 sm:h-6" />
               </button>
 
-              <div className="overflow-hidden py-3">
+              <div
+                className="overflow-hidden py-3"
+                style={{ touchAction: 'pan-y' }}
+                onTouchStart={handleTestiTouchStart}
+                onTouchEnd={handleTestiTouchEnd}
+              >
                 <div
                   style={{
                     display: 'flex',

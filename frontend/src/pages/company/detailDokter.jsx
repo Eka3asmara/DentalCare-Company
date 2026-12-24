@@ -1,8 +1,14 @@
 import { DOCTORS_DATA } from './doctorsData';
 import {
   ClockIcon,
-  AlertCircleIcon
+  AlertCircleIcon,
+  WhatsAppIcon
 } from '../../components/Icons';
+
+const ADMIN_BRANCHES = [
+  { label: 'Admin Cabang Garuda', branchName: 'Cabang Garuda', phone: '628121915700' },
+  { label: 'Admin Cabang Muchtar Raya', branchName: 'Cabang Muchtar Raya', phone: '628119239700' }
+];
 
 export default function DetailDokter({ doctorId = 'drg-indira', onNavigate }) {
   const doctor = DOCTORS_DATA.find((d) => d.id === doctorId) || DOCTORS_DATA[0];
@@ -60,9 +66,39 @@ export default function DetailDokter({ doctorId = 'drg-indira', onNavigate }) {
               {doctor.bio}
             </p>
 
+            {doctor.consultationNote && (
+              <div className="mb-4 sm:mb-5 md:mb-6 max-w-2xl">
+                <h3 className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-[#49baff] mb-2 sm:mb-2.5 md:mb-3">
+                  Informasi Konsultasi
+                </h3>
+                <div className="bg-[#ece8ff] rounded-xl sm:rounded-2xl p-3.5 sm:p-4 md:p-5 border border-[#0584bc] card-shadow">
+                  <p className="text-xs sm:text-sm text-[#333333] leading-relaxed mb-3.5 sm:mb-4">
+                    {doctor.consultationNote}
+                  </p>
+                  <div className="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 w-full">
+                    {ADMIN_BRANCHES.map((branch) => {
+                      const message = `Halo Admin In Dental Care ${branch.branchName}\n\nSaya membutuhkan konsultasi dan penanganan bedah mulut dengan ${doctor.name}. Mohon informasi apakah beliau dapat dijadwalkan. Terima Kasih`;
+                      return (
+                        <a
+                          key={branch.phone}
+                          href={`https://wa.me/${branch.phone}?text=${encodeURIComponent(message)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-3.5 bg-[#31cc1e] hover:bg-[#39e824] text-white text-xs sm:text-sm font-semibold rounded-xl shadow hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 text-center cursor-pointer"
+                        >
+                          <WhatsAppIcon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+                          <span>{branch.label}</span>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
+
             {doctor.schedulesBranch1 && doctor.schedulesBranch1.length > 0 && (
               <div className="mb-4 sm:mb-5 md:mb-6">
-                <h3 className="text-xs sm:text-sm md:text-base lg:text-lg font-semibold text-[#49baff] mb-2 sm:mb-2.5 md:mb-3">
+                <h3 className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-[#49baff] mb-2 sm:mb-2.5 md:mb-3">
                   Jadwal Praktik Cabang Garuda
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 max-w-xl">
@@ -72,14 +108,14 @@ export default function DetailDokter({ doctorId = 'drg-indira', onNavigate }) {
                       className="bg-[#ece8ff] rounded-xl sm:rounded-2xl p-3 sm:p-3.5 md:p-4 border border-[#0584bc] card-shadow flex flex-col justify-between"
                     >
                       <div className="flex items-center justify-between mb-1.5 sm:mb-2">
-                        <span className="font-bold text-[11px] sm:text-xs md:text-sm text-[#333333]">
+                        <span className="font-bold text-sm sm:text-base md:text-base text-[#333333]">
                           {item.day}
                         </span>
-                        <span className="bg-[#adc91f] text-white text-[9px] sm:text-[10px] md:text-xs font-medium px-2 sm:px-2.5 py-0.5 rounded-full">
+                        <span className="bg-[#adc91f] text-white text-xs sm:text-sm md:text-sm font-medium px-2 sm:px-2.5 py-0.5 rounded-full">
                           {item.status}
                         </span>
                       </div>
-                      <div className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs md:text-[13px] text-[#333333]">
+                      <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm md:text-base text-[#333333]">
                         <ClockIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 text-[#333333] shrink-0" />
                         <span>{item.time}</span>
                       </div>
@@ -91,7 +127,7 @@ export default function DetailDokter({ doctorId = 'drg-indira', onNavigate }) {
 
             {doctor.schedulesBranch2 && doctor.schedulesBranch2.length > 0 && (
               <div className="mb-4 sm:mb-5 md:mb-6">
-                <h3 className="text-xs sm:text-sm md:text-base lg:text-lg font-semibold text-[#49baff] mb-2 sm:mb-2.5 md:mb-3">
+                <h3 className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-[#49baff] mb-2 sm:mb-2.5 md:mb-3">
                   Jadwal Praktik Cabang Muchtar Raya
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 max-w-xl">
@@ -101,14 +137,14 @@ export default function DetailDokter({ doctorId = 'drg-indira', onNavigate }) {
                       className="bg-[#ece8ff] rounded-xl sm:rounded-2xl p-3 sm:p-3.5 md:p-4 border border-[#0584bc] card-shadow flex flex-col justify-between"
                     >
                       <div className="flex items-center justify-between mb-1.5 sm:mb-2">
-                        <span className="font-bold text-[11px] sm:text-xs md:text-sm text-[#333333]">
+                        <span className="font-bold text-sm sm:text-base md:text-base text-[#333333]">
                           {item.day}
                         </span>
-                        <span className="bg-[#adc91f] text-white text-[9px] sm:text-[10px] md:text-xs font-medium px-2 sm:px-2.5 py-0.5 rounded-full">
+                        <span className="bg-[#adc91f] text-white text-xs sm:text-sm md:text-sm font-medium px-2 sm:px-2.5 py-0.5 rounded-full">
                           {item.status}
                         </span>
                       </div>
-                      <div className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs md:text-[13px] text-[#333333]">
+                      <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm md:text-base text-[#333333]">
                         <ClockIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 text-[#333333] shrink-0" />
                         <span>{item.time}</span>
                       </div>
@@ -124,7 +160,7 @@ export default function DetailDokter({ doctorId = 'drg-indira', onNavigate }) {
 
         <div className="rounded-2xl border-2 border-red-600 bg-[#fbb1b1] p-3.5 sm:p-4 md:p-5 flex items-start gap-2.5 sm:gap-3 text-red-900 shadow-sm">
           <AlertCircleIcon className="w-4 h-4 sm:w-5 sm:h-5 text-red-800 shrink-0 mt-0.5" />
-          <p className="text-[11px] sm:text-xs md:text-sm leading-relaxed text-[#333333]">
+          <p className="text-xs sm:text-sm md:text-base leading-relaxed text-[#333333]">
             <span className="font-bold text-red-800">Catatan Pasien: </span>
             Jam praktik dapat berubah jika dokter perlu menangani tindakan atau penanganan darurat gigi.
             Mohon hadir 15 menit sebelum jadwal reservasi Anda.

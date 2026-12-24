@@ -1,0 +1,433 @@
+USER GUIDE WEBSITE IN DENTAL CARE
+============================================================
+
+Nama website : IN Dental Care
+Tagline      : Care for Every Smile
+Tujuan       : Memberikan informasi profil klinik, dokter,
+               layanan perawatan gigi, jadwal praktik, lokasi,
+               dan kontak kedua cabang IN Dental Care.
+
+
+1. TUJUAN DOKUMEN
+============================================================
+
+Dokumen ini menjelaskan cara menggunakan website IN Dental Care
+untuk melihat profil klinik, mengenal dokter, memilih layanan,
+melihat rincian perawatan dan harga, serta menghubungi cabang
+melalui WhatsApp atau Google Maps.
+
+
+2. AKSES DAN KOMPATIBILITAS
+============================================================
+
+Website dapat dibuka melalui browser di komputer, tablet, atau
+ponsel. Untuk hasil terbaik:
+
+- Gunakan browser modern seperti Google Chrome, Microsoft Edge,
+  Firefox, atau Safari.
+- Aktifkan koneksi internet.
+- Gunakan mode portrait atau landscape pada perangkat mobile
+  sesuai kebutuhan.
+
+Website menyesuaikan tampilan secara otomatis. Pada layar kecil,
+menu navigasi berubah menjadi tombol garis tiga di sisi kanan
+bagian atas halaman.
+
+
+3. TAMPILAN UTAMA
+============================================================
+
+Bagian atas website berisi:
+
+- Logo dan nama IN Dental Care.
+- Menu: Beranda, Profil, Dokter, Layanan, dan Kontak.
+- Konten halaman yang dipilih.
+- Footer yang berisi navigasi, lokasi cabang, kontak,
+  dan tautan media sosial.
+
+Bagian atas tetap terlihat saat pengguna menggulir halaman.
+Tombol menu pada perangkat mobile ditandai ikon garis tiga.
+
+
+4. NAVIGASI WEBSITE
+============================================================
+
+4.1 Navigasi pada Komputer atau Tablet
+
+1. Klik salah satu menu di bagian atas:
+
+   - Beranda
+   - Profil
+   - Dokter
+   - Layanan
+   - Kontak
+
+2. Website akan berpindah ke halaman atau bagian yang dipilih
+   tanpa memuat ulang browser.
+
+3. Menu yang aktif akan ditandai dengan warna biru dan garis
+   bawah pada tampilan desktop.
+
+4.2 Navigasi pada Ponsel
+
+1. Ketuk ikon garis tiga di pojok kanan atas.
+2. Pilih salah satu menu: Beranda, Profil, Dokter, Layanan,
+   atau Kontak.
+3. Menu akan menutup otomatis setelah pilihan dipilih.
+4. Untuk menutup menu tanpa memilih halaman, ketuk area gelap
+   di luar menu atau tekan tombol kembali Escape pada keyboard.
+
+Saat berpindah halaman, website otomatis membawa pengguna ke
+bagian paling atas halaman baru.
+
+
+5. HALAMAN BERANDA
+============================================================
+
+Halaman Beranda berisi:
+
+- Sambutan utama IN Dental Care.
+- Tombol "Lihat Selengkapnya" untuk membuka halaman Profil.
+- Statistik klinik.
+- Empat layanan unggulan.
+- Tombol "Semua Layanan".
+- Informasi tim dokter.
+- Tautan WhatsApp untuk Cabang Garuda dan Cabang Muchtar.
+- Ulasan pasien.
+- Lokasi dua cabang.
+
+Cara menggunakan halaman Beranda:
+
+1. Baca atau gulir informasi utama.
+2. Klik "Lihat Selengkapnya" untuk mengetahui profil klinik.
+3. Pilih salah satu empat kartu layanan unggulan untuk membuka
+   halaman detail layanan tersebut.
+4. Klik "Semua Layanan" untuk melihat seluruh layanan.
+5. Gunakan tombol panah kiri atau kanan pada bagian ulasan untuk
+   mengganti tampilan ulasan pasien.
+6. Klik alamat cabang untuk membuka lokasi di Google Maps.
+
+
+6. HALAMAN PROFIL
+============================================================
+
+Halaman Profil menjelaskan:
+
+- Sejarah berdirinya IN Dental Care.
+- Pendiri klinik, drg. Indira Nugrahani.
+- Lokasi dan jumlah cabang.
+- Komitmen klinik terhadap pelayanan gigi dan mulut.
+- Visi IN Dental Care.
+- Lima poin misi klinik.
+
+Cara menggunakan:
+
+1. Pilih menu Profil pada bagian atas website.
+2. Baca bagian tentang kami pada layar.
+3. Gulir ke bawah untuk melihat visi, kemudian misi, dan
+   lima komitmen klinik.
+
+
+7. HALAMAN DOKTER
+============================================================
+
+Halaman Dokter menampilkan kartu tim dokter. Kartu berisi:
+
+- Foto atau avatar dokter.
+- Nama dokter.
+- Peran atau spesialisasi.
+- Tombol "Info Lengkap".
+
+Cara melihat profil dokter:
+
+1. Pilih menu Dokter.
+2. Temukan dokter yang ingin dilihat.
+3. Ketuk atau klik "Info Lengkap".
+4. Website akan membuka halaman detail dokter.
+
+
+8. DETAIL PROFIL DOKTER
+============================================================
+
+Halaman detail dokter menampilkan:
+
+- Nama dan foto dokter.
+- Peran dokter.
+- Deskripsi singkat.
+- Jadwal praktik Cabang Garuda.
+- Jadwal praktik Cabang Muchtar Raya.
+- Informasi konsultasi khusus untuk dokter spesialis bedah mulut.
+- Catatan bahwa jadwal dapat berubah saat dokter menangani
+  kondisi darurat atau tindakan lain.
+
+Cara membaca jadwal:
+
+1. Periksa judul "Jadwal Praktik Cabang Garuda" atau
+   "Jadwal Praktik Cabang Muchtar Raya".
+2. Cocokkan hari dan jam praktik pada kartu jadwal.
+3. Hadir sekitar 15 menit sebelum jadwal reservasi.
+4. Konfirmasi kembali jadwal melalui WhatsApp jika ingin memeriksa
+   ketersediaan dokter.
+
+Jadwal dokter yang tersedia saat ini meliputi:
+
+drg. Indira Nugrahani
+- Cabang Garuda: Senin, Selasa, Kamis, Jumat, dan Sabtu.
+- Cabang Muchtar: Rabu dan Minggu.
+
+drg. Mhay Chyntha Hariyana
+- Cabang Garuda: Senin dan Kamis.
+- Cabang Muchtar: Selasa dan Rabu.
+
+drg. Larena
+- Cabang Garuda: Jumat dan Minggu.
+- Cabang Muchtar: Sabtu.
+
+drg. Fara
+- Cabang Garuda: Rabu.
+- Cabang Muchtar: tidak terjadwal.
+
+drg. Sarah
+- Cabang Garuda: tidak terjadwal.
+- Cabang Muchtar: Senin dan Kamis.
+
+drg. Sherly
+- Cabang Garuda: tidak terjadwal.
+- Cabang Muchtar: Jumat dan Sabtu.
+
+drg. Adria Permana Putra, Sp.BM
+- Jadwal praktik belum ditampilkan.
+- Pasien perlu menghubungi admin terlebih dahulu untuk konsultasi
+  dan penjadwalan.
+
+Di halaman detail dokter spesialis, pilih salah satu tombol:
+
+- Admin Cabang Garuda
+- Admin Cabang Muchtar Raya
+
+Tombol tersebut membuka WhatsApp dengan pesan yang telah berisi
+nama dokter dan permintaan konsultasi atau penjadwalan.
+
+
+9. HALAMAN LAYANAN
+============================================================
+
+Pilih menu Layanan untuk melihat delapan kategori perawatan:
+
+1. Perawatan Behel Gigi
+2. Perawatan Gigi Umum
+3. Perawatan Saluran Akar
+4. Pencabutan Gigi
+5. Gigi Palsu
+6. Crown Gigi
+7. Implan Gigi
+8. Perawatan Estetik Gigi
+
+Cara melihat detail layanan:
+
+1. Pilih menu Layanan.
+2. Gulir daftar kartu layanan.
+3. Klik atau ketuk tombol "Lihat Detail" pada kartu yang dipilih.
+4. Website membuka halaman detail layanan beserta kondisi,
+   manfaat, pilihan perawatan, dan rekomendasi layanan lain.
+
+Pada halaman detail, pengguna dapat:
+
+- Membaca kondisi gigi yang berkaitan dengan layanan.
+- Melihat manfaat perawatan.
+- Memilih jenis tindakan atau kategori perawatan.
+- Membuka popup informasi dan harga.
+- Beralih ke rekomendasi layanan lain.
+
+
+10. MELIHAT RINCIAN JENIS PERAWATAN DAN HARGA
+============================================================
+
+Beberapa kartu jenis perawatan dapat diklik untuk membuka popup
+rincian. Pada popup terdapat:
+
+- Foto layanan.
+- Nama jenis perawatan.
+- Penjelasan singkat.
+- Daftar jenis dan harga.
+- Catatan khusus, jika tersedia.
+
+Cara menggunakan popup:
+
+1. Pada halaman detail layanan, cari bagian pilihan jenis
+   perawatan.
+2. Klik salah satu kartu perawatan.
+3. Baca rincian, keterangan, dan harga pada tabel.
+4. Gulir isi popup jika daftar harga cukup panjang.
+5. Tutup popup dengan salah satu cara:
+   - Klik tombol silang di pojok kanan atas.
+   - Klik area gelap di luar popup.
+   - Tekan tombol Escape pada keyboard.
+
+Saat popup terbuka, halaman latar belakang tidak dapat digulir.
+Setelah popup ditutup, halaman kembali aktif seperti semula.
+
+Catatan:
+Harga yang ditampilkan merupakan informasi yang tersimpan pada
+website. Untuk konfirmasi harga terbaru, kondisi gigi, waktu
+tindakan, atau pemeriksaan, pengguna tetap perlu menghubungi
+admin atau datang ke klinik.
+
+
+11. KONTAK DAN PEMBUATAN JANJI
+============================================================
+
+11.1 Melalui Tombol WhatsApp
+
+Website menyediakan dua WhatsApp resmi berdasarkan cabang.
+
+Cabang Garuda
+- Nomor: +62 812-1915-700
+- Alamat:
+  Jl. Garuda No.21, RT.6/RW.1, Petukangan Selatan,
+  Kecamatan Pesanggrahan, Kota Jakarta Selatan,
+  Daerah Khusus Ibukota Jakarta 12320
+
+Cabang Muchtar Raya
+- Nomor: +62 811-9239-700
+- Alamat:
+  Jl. H. Muchtar Raya No.9D, RT.1/RW.06,
+  Petukangan Utara, Jakarta,
+  Kota Jakarta Selatan,
+  Daerah Khusus Ibukota Jakarta 12260
+
+Cara menghubungi:
+
+1. Buka halaman Beranda dan gulir ke bagian konsultasi,
+   atau pilih menu Kontak.
+2. Pilih tombol WhatsApp Cabang Garuda atau Cabang Muchtar Raya.
+3. WhatsApp atau aplikasi browser akan terbuka.
+4. Periksa pesan otomatis yang telah disiapkan.
+5. Tambahkan nama, keluhan gigi, dokter yang diinginkan,
+   atau waktu yang tersedia jika diperlukan.
+6. Kirim pesan kepada admin.
+
+Pesan standar akan meminta informasi jadwal konsultasi atau
+perawatan gigi. Website tidak menyimpan janji temu secara online
+dan tidak memiliki formulir reservasi internal.
+
+11.2 Melalui Email
+
+Email resmi yang tercantum pada website:
+indentalcareclinic@gmail.com
+
+Pengguna dapat mengklik alamat email pada footer untuk membuka
+aplikasi email yang tersedia di perangkat.
+
+
+12. MENEMUKAN LOKASI CABANG
+============================================================
+
+Cara membuka lokasi:
+
+1. Pilih menu Kontak atau gulir ke bagian "Temukan IN Dental
+   Care Terdekat".
+2. Klik alamat Cabang Garuda atau Cabang Muchtar Raya.
+3. Website membuka tautan Google Maps pada tab baru.
+4. Gunakan petunjuk arah Google Maps untuk menuju lokasi klinik.
+
+Tombol footer "Kontak" juga akan membawa pengguna langsung ke
+bagian kontak pada halaman Beranda.
+
+
+13. MEDIA SOSIAL
+============================================================
+
+Tautan media sosial tersedia pada bagian footer:
+
+- TikTok: https://tiktok.com/@in.dental.care.cl
+- Instagram: https://instagram.com/indentalcareclinic
+
+Cara membuka:
+
+1. Gulir ke paling bawah halaman.
+2. Klik ikon TikTok atau Instagram.
+3. Media sosial akan terbuka pada tab baru atau aplikasi,
+   bergantung pada pengaturan browser dan perangkat.
+
+
+14. ALUR PENGGUNAAN PERSIAPAN KONSULTASI
+============================================================
+
+Contoh alur pengguna yang ingin membuat konsultasi:
+
+1. Buka website IN Dental Care.
+2. Pilih menu Layanan.
+3. Pilih layanan yang paling sesuai, misalnya Perawatan Gigi Umum.
+4. Baca rincian layanan dan pilih jenis perawatan jika tersedia.
+5. Pilih menu Dokter untuk melihat pilihan tenaga medis.
+6. Buka "Info Lengkap" pada dokter yang diinginkan.
+7. Catat jadwal praktik pada cabang yang tersedia.
+8. Pilih menu Kontak atau gunakan tombol WhatsApp.
+9. Pilih cabang yang sesuai.
+10. Kirim pesan untuk konfirmasi jadwal dan ketersediaan dokter.
+
+
+15. PEMULIHAN HALAMAN SETELAH REFRESH
+============================================================
+
+Website menyimpan halaman aktif dan pilihan dokter atau layanan
+terakhir pada sesi browser. Jika pengguna menyegarkan halaman
+(refresh), website mencoba membuka kembali pilihan terakhir.
+
+Informasi tersebut tersimpan untuk sesi browser dan tidak
+membutuhkan login. Untuk mulai dari halaman awal:
+
+1. Tutup dan buka kembali tab atau jendela browser.
+2. Klik logo IN Dental Care atau menu Beranda.
+
+
+16. MASALAH UMUM DAN SOLUSI
+============================================================
+
+Menu tidak terbuka:
+- Tutup dan buka kembali menu garis tiga.
+- Pastikan pengguna tidak memblokir area menu.
+- Reload atau segarkan halaman.
+
+Halaman tidak berubah:
+- Tunggu beberapa detik saat tampilan memuat.
+- Pastikan koneksi internet aktif.
+- Klik kembali menu atau kartu layanan.
+- Tutup popup jika popup masih terbuka.
+
+Popup tidak bisa ditutup:
+- Klik tombol silang.
+- Tekan Escape pada keyboard.
+- Klik area gelap di luar popup.
+
+WhatsApp tidak terbuka:
+- Pastikan WhatsApp terpasang atau WhatsApp Web dapat dibuka.
+- Periksa pengaturan aplikasi browser untuk membuka tautan eksternal.
+- Gunakan nomor cabang yang tercantum pada footer sebagai alternatif.
+
+Lokasi Google Maps tidak terbuka:
+- Periksa koneksi internet.
+- Aktifkan izin browser untuk membuka tautan baru.
+- Salin alamat cabang ke aplikasi Google Maps secara manual.
+
+Jadwal dokter tidak tersedia:
+- Pilih cabang lain yang menampilkan jadwal dokter.
+- Untuk drg. Adria Permana Putra, Sp.BM, hubungi admin terlebih dahulu.
+- Jadwal dokter dapat berubah.
+
+
+17. CATATAN PENTING BAGIAN PENGGUNA
+============================================================
+
+- Website IN Dental Care digunakan sebagai informasi profil,
+  layanan, jadwal, dan kontak.
+- Website belum memiliki login pasien atau akun pengguna.
+- Website belum memiliki form reservasi atau sistem pembayaran
+  dari dalam situs.
+- Janji konsultasi dikonfirmasi melalui WhatsApp atau email.
+- Konfirmasi akhir jadwal tetap diberikan oleh admin atau dokter.
+- Harga dan jadwal dapat berubah sewaktu-waktu.
+
+
+SELESAI

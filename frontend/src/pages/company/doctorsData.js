@@ -91,6 +91,7 @@ export const DOCTORS_DATA = [
     role: "Dokter Gigi Spesialis Bedah Mulut",
     image: imgMan,
     bio: "Dokter IN Dental Care berkomitmen memberikan pelayanan kesehatan gigi dan mulut yang profesional, ramah, dan berkualitas, dengan mengutamakan kenyamanan serta kebutuhan setiap pasien.",
+    consultationNote: "Jika ingin berkonsultasi dengan drg. Adria Permana Putra, Sp.BM, harap hubungi admin terlebih dahulu untuk informasi dan penjadwalan janji temu.",
     schedulesBranch1: [],
     schedulesBranch2: []
   }

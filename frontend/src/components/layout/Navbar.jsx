@@ -112,7 +112,7 @@ export default function Navbar({ activePage = 'Beranda', onNavigate }) {
               <button
                 key={item.label}
                 onClick={() => handleNavClick(item)}
-                className={`text-sm tracking-normal transition-colors relative py-1 font-medium ${isActive
+                className={`text-sm tracking-normal transition-colors relative py-1 font-medium cursor-pointer ${isActive
                   ? 'text-[#49baff] font-bold after:content-[""] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#49baff] after:rounded-full'
                   : 'text-[#333333] hover:text-[#49baff]'
                   }`}
@@ -128,7 +128,7 @@ export default function Navbar({ activePage = 'Beranda', onNavigate }) {
             ref={buttonRef}
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl text-gray-600 hover:text-[#49baff] hover:bg-slate-50 focus:outline-none transition-colors"
+            className="p-2 rounded-xl text-gray-600 hover:text-[#49baff] hover:bg-slate-50 focus:outline-none transition-colors cursor-pointer"
             aria-label="Buka Menu"
           >
             {mobileMenuOpen ? (
@@ -162,7 +162,7 @@ export default function Navbar({ activePage = 'Beranda', onNavigate }) {
                 <button
                   key={item.label}
                   onClick={() => handleNavClick(item)}
-                  className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm sm:text-base font-medium transition-colors ${isActive
+                  className={`block w-full text-left px-4 py-2.5 rounded-xl text-sm sm:text-base font-medium transition-colors cursor-pointer ${isActive
                     ? 'bg-[#49baff]/10 text-[#49baff] font-semibold'
                     : 'text-[#333333] hover:bg-gray-50 hover:text-[#49baff]'
                     }`}

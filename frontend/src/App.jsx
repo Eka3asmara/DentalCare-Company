@@ -13,6 +13,7 @@ const DetailLayananUmum = lazy(() => import('./pages/company/detailLayanan-umum'
 const DetailLayananRoot = lazy(() => import('./pages/company/detailLayanan-root'));
 const DetailLayananCabutGigi = lazy(() => import('./pages/company/detailLayanan-cabut-gigi'));
 const DetailLayananGigiPalsu = lazy(() => import('./pages/company/detailLayanan-gigi-palsu'));
+const DetailLayananCrown = lazy(() => import('./pages/company/detailLayanan-crown'));
 const DetailLayananImplan = lazy(() => import('./pages/company/detailLayanan-implan'));
 const DetailLayananEstetikGigi = lazy(() => import('./pages/company/detailLayanan-estetik-gigi'));
 
@@ -97,6 +98,8 @@ export default function App() {
       case 'pencabutan-gigi':
       case 'cabut-gigi':
         return <DetailLayananCabutGigi onNavigate={handleNavigate} onSelectService={handleSelectService} />;
+      case 'crown-gigi':
+        return <DetailLayananCrown onNavigate={handleNavigate} onSelectService={handleSelectService} />;
       case 'gigi-palsu-crown':
       case 'gigi-palsu':
         return <DetailLayananGigiPalsu onNavigate={handleNavigate} onSelectService={handleSelectService} />;

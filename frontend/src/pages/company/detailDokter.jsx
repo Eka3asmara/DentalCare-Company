@@ -2,16 +2,23 @@ import { DOCTORS_DATA } from './doctorsData';
 import {
   ClockIcon,
   AlertCircleIcon,
-  WhatsAppIcon
+  PhoneIcon
 } from '../../components/Icons';
-
-const ADMIN_BRANCHES = [
-  { label: 'Admin Cabang Garuda', branchName: 'Cabang Garuda', phone: '628121915700' },
-  { label: 'Admin Cabang Muchtar Raya', branchName: 'Cabang Muchtar Raya', phone: '628119239700' }
-];
 
 export default function DetailDokter({ doctorId = 'drg-indira', onNavigate }) {
   const doctor = DOCTORS_DATA.find((d) => d.id === doctorId) || DOCTORS_DATA[0];
+
+  const handleContactClick = () => {
+    if (!onNavigate) return;
+
+    onNavigate('Beranda');
+    setTimeout(() => {
+      const consultationSection = document.getElementById('dokter');
+      if (consultationSection) {
+        consultationSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 150);
+  };
 
   return (
     <div className="w-full bg-[#f9f8ff] py-5 sm:py-8 lg:py-10">
@@ -75,22 +82,15 @@ export default function DetailDokter({ doctorId = 'drg-indira', onNavigate }) {
                   <p className="text-xs sm:text-sm text-[#333333] leading-relaxed mb-3.5 sm:mb-4">
                     {doctor.consultationNote}
                   </p>
-                  <div className="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-3 w-full">
-                    {ADMIN_BRANCHES.map((branch) => {
-                      const message = `Halo Admin In Dental Care ${branch.branchName}\n\nSaya membutuhkan konsultasi dan penanganan bedah mulut dengan ${doctor.name}. Mohon informasi apakah beliau dapat dijadwalkan. Terima Kasih`;
-                      return (
-                        <a
-                          key={branch.phone}
-                          href={`https://wa.me/${branch.phone}?text=${encodeURIComponent(message)}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-3.5 bg-[#31cc1e] hover:bg-[#39e824] text-white text-xs sm:text-sm font-semibold rounded-xl shadow hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 text-center cursor-pointer"
-                        >
-                          <WhatsAppIcon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-                          <span>{branch.label}</span>
-                        </a>
-                      );
-                    })}
+                  <div className="flex w-full">
+                    <button
+                      type="button"
+                      onClick={handleContactClick}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-3.5 bg-[#49baff] hover:bg-[#98cfff] hover:text-[#49baff] text-white text-xs sm:text-sm font-semibold rounded-xl shadow hover:shadow-md transition-all duration-200 text-center cursor-pointer"
+                    >
+                      <PhoneIcon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+                      Hubungi Admin Klinik
+                    </button>
                   </div>
                 </div>
               </div>

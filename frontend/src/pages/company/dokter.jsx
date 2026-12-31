@@ -21,7 +21,7 @@ export default function Dokter({ onSelectDoctor }) {
               key={doctor.id}
               className="bg-white rounded-2xl overflow-hidden card-shadow hover:shadow-xl transition-all duration-300 flex flex-col border border-slate-100 group"
             >
-              <div className="h-56 sm:h-64 lg:h-72 w-full bg-slate-100 relative overflow-hidden flex items-center justify-center text-center">
+              <div className="h-72 sm:h-64 lg:h-72 w-full bg-slate-100 relative overflow-hidden flex items-center justify-center text-center">
                 <img
                   src={doctor.image || ""}
                   alt={doctor.name}

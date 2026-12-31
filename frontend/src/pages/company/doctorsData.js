@@ -1,4 +1,5 @@
-import imgIndira from '../../assets/image/dokter-indira-background.webp';
+import imgIndira from '../../assets/image/dokter-indira-bg.webp';
+import imgMhay from '../../assets/image/dokter-mhay-chyntha.webp';
 import imgMan from '../../assets/image/avatar-blank-man.webp';
 import imgWoman from '../../assets/image/avatar-blank-woman.webp';
 
@@ -25,7 +26,7 @@ export const DOCTORS_DATA = [
     id: "drg-mhay",
     name: "drg. Mhay Chyntha Hariyana",
     role: "Dokter Gigi Umum",
-    image: imgWoman,
+    image: imgMhay,
     bio: "Dokter IN Dental Care berkomitmen memberikan pelayanan kesehatan gigi dan mulut yang profesional, ramah, dan berkualitas, dengan mengutamakan kenyamanan serta kebutuhan setiap pasien.",
     schedulesBranch1: [
       { day: "Senin", time: "09.00 - 15.00", status: "Praktik" },
